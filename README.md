@@ -15,8 +15,8 @@ Use it for price tracking, review and reputation monitoring, local market resear
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Virgin Voyages Sailing API](#virgin-voyages-sailing-api) | `/v2/virginvoyages/sailing` | 1 | Fetch one Virgin Voyages itinerary. Returns the from-price, the ships, and every departure on that itinerary. Pass currency as USD, GBP, AUD, CAD, EUR, or NZD, or leave it empty for the visitor market. |
-| [Virgin Voyages Search API](#virgin-voyages-search-api) | `/v2/virginvoyages/search` | 1 | Search Virgin Voyages departures on the voyage planner. Each page returns 20 sailings, with the ship, dates, departure port, and the per-sailor price. A keyword such as Caribbean filters before paging. Pass currency as USD, GBP, AUD, CAD, EUR, or NZD, or leave it empty for the visitor market. |
+| [Virgin Voyages Sailing API](#virgin-voyages-sailing-api) | `/v2/virginvoyages/sailing` | 100 | Fetch one Virgin Voyages itinerary. Returns the from-price, the ships, and every departure on that itinerary. Pass currency as USD, GBP, AUD, CAD, EUR, or NZD, or leave it empty for the visitor market. |
+| [Virgin Voyages Search API](#virgin-voyages-search-api) | `/v2/virginvoyages/search` | 100 | Search Virgin Voyages departures on the voyage planner. Each page returns 20 sailings, with the ship, dates, departure port, and the per-sailor price. A keyword such as Caribbean filters before paging. Pass currency as USD, GBP, AUD, CAD, EUR, or NZD, or leave it empty for the visitor market. |
 
 ## Table of contents
 
@@ -49,7 +49,7 @@ pip install requests        # Python
 
 Fetch one Virgin Voyages itinerary. Returns the from-price, the ships, and every departure on that itinerary. Pass currency as USD, GBP, AUD, CAD, EUR, or NZD, or leave it empty for the visitor market.
 
-`GET | POST https://api.piloterr.com/v2/virginvoyages/sailing` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/virginvoyages/sailing` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -278,7 +278,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Search Virgin Voyages departures on the voyage planner. Each page returns 20 sailings, with the ship, dates, departure port, and the per-sailor price. A keyword such as Caribbean filters before paging. Pass currency as USD, GBP, AUD, CAD, EUR, or NZD, or leave it empty for the visitor market.
 
-`GET | POST https://api.piloterr.com/v2/virginvoyages/search` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/virginvoyages/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -475,7 +475,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/virginvoyages/sailing` **1**, `/v2/virginvoyages/search` **1**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/virginvoyages/sailing` **100**, `/v2/virginvoyages/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Virgin Voyages API return?
 
