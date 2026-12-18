@@ -8,15 +8,15 @@
 
 The **Piloterr Virgin Voyages Scraper API** lets you extract public data from Virgin Voyages as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Virgin Voyages Sailing API** — Fetch one Virgin Voyages itinerary.
-- **Virgin Voyages Search API** — Search Virgin Voyages departures on the voyage planner.
+- **Virgin Voyages Sailing API** — Virgin Voyages itinerary API: get one itinerary with its from-price, ships and every departure, priced in USD, GBP, AUD, CAD, EUR or NZD.
+- **Virgin Voyages Search API** — Search Virgin Voyages departures, 20 sailings per page, with ship, dates, departure port and per-sailor price.
 
 Use it for price tracking, review and reputation monitoring, local market research or logistics tracking.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Virgin Voyages Sailing API](#virgin-voyages-sailing-api) | `/v2/virginvoyages/sailing` | 100 | Fetch one Virgin Voyages itinerary. Returns the from-price, the ships, and every departure on that itinerary. Pass currency as USD, GBP, AUD, CAD, EUR, or NZD, or leave it empty for the visitor market. |
-| [Virgin Voyages Search API](#virgin-voyages-search-api) | `/v2/virginvoyages/search` | 100 | Search Virgin Voyages departures on the voyage planner. Each page returns 20 sailings, with the ship, dates, departure port, and the per-sailor price. A keyword such as Caribbean filters before paging. Pass currency as USD, GBP, AUD, CAD, EUR, or NZD, or leave it empty for the visitor market. |
+| [Virgin Voyages Sailing API](#virgin-voyages-sailing-api) | `/v2/virginvoyages/sailing` | 100 | Virgin Voyages itinerary API |
+| [Virgin Voyages Search API](#virgin-voyages-search-api) | `/v2/virginvoyages/search` | 100 | Search Virgin Voyages departures, 20 sailings per page, with ship, dates, departure port and per-sailor price. Filter by a keyword such as Caribbean. |
 
 ## Table of contents
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Virgin Voyages Sailing API
 
-Fetch one Virgin Voyages itinerary. Returns the from-price, the ships, and every departure on that itinerary. Pass currency as USD, GBP, AUD, CAD, EUR, or NZD, or leave it empty for the visitor market.
+Virgin Voyages itinerary API: get one itinerary with its from-price, ships and every departure, priced in USD, GBP, AUD, CAD, EUR or NZD.
 
 `GET | POST https://api.piloterr.com/v2/virginvoyages/sailing` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -276,7 +276,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## Virgin Voyages Search API
 
-Search Virgin Voyages departures on the voyage planner. Each page returns 20 sailings, with the ship, dates, departure port, and the per-sailor price. A keyword such as Caribbean filters before paging. Pass currency as USD, GBP, AUD, CAD, EUR, or NZD, or leave it empty for the visitor market.
+Search Virgin Voyages departures, 20 sailings per page, with ship, dates, departure port and per-sailor price. Filter by a keyword such as Caribbean.
 
 `GET | POST https://api.piloterr.com/v2/virginvoyages/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -462,6 +462,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
 - **One API key, hundreds of sources** — Virgin Voyages plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
+- **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
 ## FAQ
 
