@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Virgin Voyages Scraper API by Piloterr – scrape Virgin Voyages data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=virginvoyages-scraper"><img src="images/banner.png" alt="Virgin Voyages Scraper API by Piloterr – scrape Virgin Voyages data as JSON" width="100%"></a>
 </p>
 
 # Virgin Voyages Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=virginvoyages-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Virgin Voyages Scraper API** lets you extract public data from Virgin Voyages as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Virgin Voyages Sailing API** — Virgin Voyages itinerary API: get one itinerary with its from-price, ships and every departure, priced in USD, GBP, AUD, CAD, EUR or NZD.
-- **Virgin Voyages Search API** — Search Virgin Voyages departures, 20 sailings per page, with ship, dates, departure port and per-sailor price.
+- **Virgin Voyages Sailing API** — Get one Virgin Voyages itinerary with its from-price, ships, ports and departures, in USD, GBP, AUD, CAD, EUR or NZD.
+- **Virgin Voyages Search API** — Search Virgin Voyages sailings by keyword: ship, dates, ports of call, cabin type and price per sailor, 20 sailings per page.
 
 Use it for price tracking, review and reputation monitoring, local market research or logistics tracking.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Virgin Voyages Sailing API](#virgin-voyages-sailing-api) | `/v2/virginvoyages/sailing` | 100 | Virgin Voyages itinerary API |
-| [Virgin Voyages Search API](#virgin-voyages-search-api) | `/v2/virginvoyages/search` | 100 | Search Virgin Voyages departures, 20 sailings per page, with ship, dates, departure port and per-sailor price. Filter by a keyword such as Caribbean. |
+| [Virgin Voyages Sailing API](#virgin-voyages-sailing-api) | `/v2/virginvoyages/sailing` | 100 | Get one Virgin Voyages itinerary with its from-price, ships, ports and departures, in USD, GBP, AUD, CAD, EUR or NZD. |
+| [Virgin Voyages Search API](#virgin-voyages-search-api) | `/v2/virginvoyages/search` | 100 | Search Virgin Voyages sailings by keyword |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for price tracking, review and reputation monitoring, local market resear
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=virginvoyages-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Virgin Voyages Sailing API
 
-Virgin Voyages itinerary API: get one itinerary with its from-price, ships and every departure, priced in USD, GBP, AUD, CAD, EUR or NZD.
+Get one Virgin Voyages itinerary with its from-price, ships, ports and departures, in USD, GBP, AUD, CAD, EUR or NZD.
 
 `GET | POST https://api.piloterr.com/v2/virginvoyages/sailing` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,8 +55,8 @@ Virgin Voyages itinerary API: get one itinerary with its from-price, ships and e
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Required. Itinerary URL, pre-checkout URL, package code such as 4NKW, or voyage id. |
-| `currency` | string | — | Optional. USD, GBP, AUD, CAD, EUR, or NZD. Empty keeps the visitor market. Use the same value as on search. USD is en_US, GBP is en_GB, AUD is en_AU, CAD is en_CA, EUR is it_IT. |
+| `query` | string | ✅ | Cruise details URL, pre-checkout URL, package code or voyage id. |
+| `currency` | string | — | USD, GBP, AUD, CAD, EUR or NZD. Empty leaves the choice to the site. |
 
 ### Python example
 
@@ -97,22 +97,36 @@ type VirginVoyagesSailing = {
   currency?: string;
   sailings?: {
     url?: string;
+    image?: string;
+    ports?: {
+      day?: number;
+      code?: string;
+      name?: string;
+      country?: string;
+    }[];
     price?: number;
     title?: string;
+    region?: string;
+    weekend?: boolean;
     currency?: string;
     end_date?: string;
     best_rate?: boolean;
     price_per?: string;
     ship_name?: string;
+    trip_type?: string;
     voyage_id?: string;
     cabin_type?: string;
+    ship_names?: string[];
     start_date?: string;
+    package_url?: string;
     arrival_port?: string;
     package_code?: string;
     price_display?: string;
     departure_port?: string;
+    original_price?: number;
     duration_nights?: number;
     departure_port_code?: string;
+    [key: string]: unknown;
   }[];
   price_per?: string;
   ship_name?: string;
@@ -185,52 +199,80 @@ Example response from the API reference, abridged — real values depend on the 
   "currency": "EUR",
   "sailings": [
     {
-      "url": "https://www.virginvoyages.com/book/voyage-planner/pre-checkout?packageCode=4NKW&voyageId=BR2612104NKW",
-      "price": 787,
+      "url": "https://www.virginvoyages.com/book/voyage-planner/pre-checkout?packageCode=4NKW&voyageId=SC2701144NKW",
+      "image": "https://virginvoyages.imgix.net/dam/jcr:551b2f37-0b7e-493c-ac8b-f68d3e548908/IMG-BEACHCLUB-2022-drone-021-extended%201600%C3%97900.png",
+      "ports": [
+        {},
+        {}
+      ],
+      "price": 1028,
       "title": "Key West & Bimini Beach Club",
+      "region": "Caribbean",
+      "weekend": false,
       "currency": "EUR",
-      "end_date": "2026-12-14",
+      "end_date": "2027-01-18",
       "best_rate": false,
       "price_per": "sailor",
-      "ship_name": "Brilliant Lady",
-      "voyage_id": "BR2612104NKW",
+      "ship_name": "Scarlet Lady",
+      "trip_type": "Round trip",
+      "voyage_id": "SC2701144NKW",
       "cabin_type": "Sea Terrace",
-      "start_date": "2026-12-10",
+      "ship_names": [
+        "Scarlet Lady",
+        "Brilliant Lady"
+      ],
+      "start_date": "2027-01-14",
+      "package_url": "https://www.virginvoyages.com/book/voyage-planner/fullCruiseDetails?packageCode=4NKW",
       "arrival_port": "Miami, Florida",
       "package_code": "4NKW",
-      "price_display": "€787",
+      "price_display": "€1,028",
       "departure_port": "Miami, Florida",
+      "original_price": 1585,
       "duration_nights": 4,
       "departure_port_code": "MIA"
     },
     {
       "url": "https://www.virginvoyages.com/book/voyage-planner/pre-checkout?packageCode=4NKW&voyageId=RS2804204NKW",
+      "image": "https://virginvoyages.imgix.net/dam/jcr:551b2f37-0b7e-493c-ac8b-f68d3e548908/IMG-BEACHCLUB-2022-drone-021-extended%201600%C3%97900.png",
+      "ports": [
+        {},
+        {}
+      ],
       "price": 485,
       "title": "Key West & Bimini Beach Club",
+      "region": "Caribbean",
+      "weekend": false,
       "currency": "EUR",
       "end_date": "2028-04-24",
       "best_rate": true,
       "price_per": "sailor",
       "ship_name": "Resilient Lady",
+      "trip_type": "Round trip",
       "voyage_id": "RS2804204NKW",
       "cabin_type": "Insider",
+      "ship_names": [
+        "Scarlet Lady",
+        "Brilliant Lady"
+      ],
       "start_date": "2028-04-20",
+      "package_url": "https://www.virginvoyages.com/book/voyage-planner/fullCruiseDetails?packageCode=4NKW",
       "arrival_port": "Miami, Florida",
       "package_code": "4NKW",
       "price_display": "€485",
       "departure_port": "Miami, Florida",
+      "original_price": 677,
       "duration_nights": 4,
       "departure_port_code": "MIA"
     }
   ],
   "price_per": "sailor",
-  "ship_name": "Brilliant Lady, Scarlet Lady, Valiant Lady & Resilient Lady",
+  "ship_name": "Scarlet Lady, Brilliant Lady, Valiant Lady & Resilient Lady",
   "trip_type": "Round trip",
   "voyage_id": null,
   "cabin_type": "Insider",
   "ship_names": [
-    "Brilliant Lady",
-    "Scarlet Lady"
+    "Scarlet Lady",
+    "Brilliant Lady"
   ],
   "arrival_port": "Miami, Florida",
   "package_code": "4NKW",
@@ -248,35 +290,35 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `image` | string |  |
-| `ports[]` | object[] |  |
+| `url` | string | Cruise details page of the itinerary. |
+| `image` | string | Itinerary image URL. |
+| `ports[]` | object[] | Ports of call: name, code, country and day. |
 | `ports[].day` | integer |  |
 | `ports[].code` | string |  |
 | `ports[].name` | string |  |
 | `ports[].country` | string |  |
-| `price` | integer |  |
-| `title` | string |  |
-| `region` | string |  |
-| `currency` | string |  |
-| `sailings[]` | object[] |  |
+| `price` | integer | Per-sailor from-price. |
+| `title` | string | Itinerary name. |
+| `region` | string | Sailing region. |
+| `currency` | string | ISO currency code. |
+| `sailings[]` | object[] | Departures with voyage_id, dates, ship, cabin_type, price, currency, best_rate and weekend. |
 | `sailings[].url` | string |  |
+| `sailings[].image` | string |  |
+| `sailings[].ports[]` | object[] |  |
 | `sailings[].price` | integer |  |
 | `sailings[].title` | string |  |
+| `sailings[].region` | string |  |
+| `sailings[].weekend` | boolean |  |
 | `sailings[].currency` | string |  |
 | `sailings[].end_date` | string |  |
 | `sailings[].best_rate` | boolean |  |
 | `sailings[].price_per` | string |  |
 | `sailings[].ship_name` | string |  |
-| `sailings[].voyage_id` | string |  |
-| `sailings[].cabin_type` | string |  |
-| `sailings[].start_date` | string |  |
-| `sailings[].arrival_port` | string |  |
-| `sailings[].package_code` | string |  |
+| `sailings[].trip_type` | string |  |
 
 ## Virgin Voyages Search API
 
-Search Virgin Voyages departures, 20 sailings per page, with ship, dates, departure port and per-sailor price. Filter by a keyword such as Caribbean.
+Search Virgin Voyages sailings by keyword: ship, dates, ports of call, cabin type and price per sailor, 20 sailings per page.
 
 `GET | POST https://api.piloterr.com/v2/virginvoyages/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -284,9 +326,9 @@ Search Virgin Voyages departures, 20 sailings per page, with ship, dates, depart
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | — | Optional. Keyword such as Key West or Caribbean, a package code such as 4NKW, or a virginvoyages.com voyage planner URL. Caribbean matches the region even when the title does not say it. An itinerary URL belongs on the s… |
-| `page` | number | — | Optional. Page number starting at 1. Each page returns 20 sailings. pagination.next points at the next page, or is null on the last page. |
-| `currency` | string | — | Optional. USD, GBP, AUD, CAD, EUR, or NZD. Empty keeps the visitor market. USD is en_US, GBP is en_GB, AUD is en_AU, CAD is en_CA, EUR is it_IT. |
+| `query` | string | — | Optional. A keyword, package code, voyage id or voyage planner URL. An itinerary URL belongs on the sailing endpoint. |
+| `page` | number | — | Optional. Page number from 1, 20 sailings per page. For the next page, resend the same query and currency with this number raised. |
+| `currency` | string | — | Optional. USD, GBP, AUD, CAD, EUR or NZD. Empty keeps the market the site picks. |
 
 ### Python example
 
@@ -315,22 +357,36 @@ print(json.dumps(data, indent=2, ensure_ascii=False)[:2000])
 type VirginVoyagesSearch = {
   results?: {
     url?: string;
+    image?: string;
+    ports?: {
+      day?: number;
+      code?: string;
+      name?: string;
+      country?: string;
+    }[];
     price?: number;
     title?: string;
     region?: string;
+    weekend?: boolean;
     currency?: string;
     end_date?: string;
+    best_rate?: boolean;
     price_per?: string;
     ship_name?: string;
+    trip_type?: string;
     voyage_id?: string;
     cabin_type?: string;
+    ship_names?: string[];
     start_date?: string;
+    package_url?: string;
     arrival_port?: string;
     package_code?: string;
     price_display?: string;
     departure_port?: string;
+    original_price?: number;
     duration_nights?: number;
     departure_port_code?: string;
+    [key: string]: unknown;
   }[];
   pagination?: {
     next?: string;
@@ -375,23 +431,68 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "url": "https://www.virginvoyages.com/book/voyage-planner/pre-checkout?packageCode=4NKW&voyageId=BR2612104NKW",
-      "price": 649,
-      "title": "Key West & Bimini Beach Club",
+      "url": "https://www.virginvoyages.com/book/voyage-planner/pre-checkout?packageCode=5NPNY&voyageId=SC2612305NPNY",
+      "image": "https://virginvoyages.imgix.net/dam/jcr:bfba86c8-b8c0-412e-ad07-07e02d24bd91/IMG-DEST-PUERTO%20PLATA-451684501-1600%C3%97900.jpg",
+      "ports": [
+        {},
+        {}
+      ],
+      "price": 2151,
+      "title": "Dominican Republic & Bimini New Year's",
       "region": "Caribbean",
-      "currency": "GBP",
-      "end_date": "2026-12-14",
+      "weekend": false,
+      "currency": "EUR",
+      "end_date": "2027-01-04",
+      "best_rate": true,
       "price_per": "sailor",
-      "ship_name": "Brilliant Lady",
-      "voyage_id": "BR2612104NKW",
+      "ship_name": "Scarlet Lady",
+      "trip_type": "Round trip",
+      "voyage_id": "SC2612305NPNY",
       "cabin_type": "Sea Terrace",
-      "start_date": "2026-12-10",
+      "ship_names": [
+        "Scarlet Lady"
+      ],
+      "start_date": "2026-12-30",
+      "package_url": "https://www.virginvoyages.com/book/voyage-planner/fullCruiseDetails?packageCode=5NPNY",
       "arrival_port": "Miami, Florida",
-      "package_code": "4NKW",
-      "price_display": "£649",
+      "package_code": "5NPNY",
+      "price_display": "€2,151",
       "departure_port": "Miami, Florida",
-      "duration_nights": 4,
+      "original_price": 3455,
+      "duration_nights": 5,
       "departure_port_code": "MIA"
+    },
+    {
+      "url": "https://www.virginvoyages.com/book/voyage-planner/pre-checkout?packageCode=7NSE&voyageId=VL2701097NSE",
+      "image": "https://virginvoyages.imgix.net/dam/jcr:e4013b25-51e4-4d05-a000-f535bdfd41a6/IMG-DEST-Sunsets-in-the-Lesser-Antiles-Landing-Page-1600x900…",
+      "ports": [
+        {},
+        {}
+      ],
+      "price": 1381,
+      "title": "Southern Caribbean & Aruban Nights",
+      "region": "Caribbean",
+      "weekend": true,
+      "currency": "EUR",
+      "end_date": "2027-01-16",
+      "best_rate": true,
+      "price_per": "sailor",
+      "ship_name": "Valiant Lady",
+      "trip_type": "Round trip",
+      "voyage_id": "VL2701097NSE",
+      "cabin_type": "Sea View",
+      "ship_names": [
+        "Valiant Lady"
+      ],
+      "start_date": "2027-01-09",
+      "package_url": "https://www.virginvoyages.com/book/voyage-planner/fullCruiseDetails?packageCode=7NSE",
+      "arrival_port": "San Juan, Puerto Rico",
+      "package_code": "7NSE",
+      "price_display": "€1,381",
+      "departure_port": "San Juan, Puerto Rico",
+      "original_price": 2217,
+      "duration_nights": 7,
+      "departure_port_code": "SJU"
     }
   ],
   "pagination": {
@@ -399,7 +500,7 @@ Example response from the API reference, abridged — real values depend on the 
     "page": 1,
     "per_page": 20,
     "total_pages": 21,
-    "total_results": 404
+    "total_results": 409
   }
 }
 ```
@@ -408,30 +509,31 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Sailings: title, url, package_url, package_code, voyage_id, ship_name, ship_names, duration_nights, departure_port, departure_port_code, arrival_port, ports, re |
 | `results[].url` | string |  |
+| `results[].image` | string |  |
+| `results[].ports[]` | object[] |  |
 | `results[].price` | integer |  |
 | `results[].title` | string |  |
 | `results[].region` | string |  |
+| `results[].weekend` | boolean |  |
 | `results[].currency` | string |  |
 | `results[].end_date` | string |  |
+| `results[].best_rate` | boolean |  |
 | `results[].price_per` | string |  |
 | `results[].ship_name` | string |  |
+| `results[].trip_type` | string |  |
 | `results[].voyage_id` | string |  |
 | `results[].cabin_type` | string |  |
+| `results[].ship_names` | string[] |  |
 | `results[].start_date` | string |  |
+| `results[].package_url` | string |  |
 | `results[].arrival_port` | string |  |
 | `results[].package_code` | string |  |
 | `results[].price_display` | string |  |
 | `results[].departure_port` | string |  |
+| `results[].original_price` | integer |  |
 | `results[].duration_nights` | integer |  |
-| `results[].departure_port_code` | string |  |
-| `pagination` | object |  |
-| `pagination.next` | string |  |
-| `pagination.page` | integer |  |
-| `pagination.per_page` | integer |  |
-| `pagination.total_pages` | integer |  |
-| `pagination.total_results` | integer |  |
 
 ## Code examples in other languages
 
@@ -460,7 +562,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Virgin Voyages plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Virgin Voyages plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=virginvoyages-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -476,11 +578,11 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/virginvoyages/sailing` **100**, `/v2/virginvoyages/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/virginvoyages/sailing` **100**, `/v2/virginvoyages/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=virginvoyages-scraper) for plans.
 
 ### What data does the Virgin Voyages API return?
 
-Each endpoint returns structured JSON: **Virgin Voyages Sailing** — `url`, `image`, `ports[]`, `ports[].day`, `ports[].code`, `ports[].name`; **Virgin Voyages Search** — `results[]`, `results[].url`, `results[].price`, `results[].title`, `results[].region`, `results[].currency`.
+Each endpoint returns structured JSON: **Virgin Voyages Sailing** — `url`, `image`, `ports[]`, `ports[].day`, `ports[].code`, `ports[].name`; **Virgin Voyages Search** — `results[]`, `results[].url`, `results[].image`, `results[].ports[]`, `results[].price`, `results[].title`.
 
 ### How do I paginate Virgin Voyages results?
 
@@ -519,20 +621,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=virginvoyages-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=virginvoyages-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=virginvoyages-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=virginvoyages-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Virgin Voyages is a trademark of its respective owner. This repository is not affiliated with or endorsed by Virgin Voyages. Examples are released under the MIT license.</sub>
